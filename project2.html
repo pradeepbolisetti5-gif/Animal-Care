@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Care Charity</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+  color: #333;
+  transition: 0.3s;
+}
+
+/* Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+nav h2 {
+  color: #27ae60;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  height: 90vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+  url("puppy2.jpg");
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #27ae60;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: #219150;
+}
+
+/* Sections */
+section {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* Donate */
+.donate button {
+  padding: 12px 25px;
+  background: #e67e22;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Contact */
+input, textarea {
+  width: 80%;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+}
+
+/* Dark Mode */
+.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark nav {
+  background: #1e1e1e;
+}
+
+.dark .card {
+  background: #1e1e1e;
+}
+
+.toggle {
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h2>🐾 AnimalCare</h2>
+  <ul>
+    <li onclick="scrollToSection('about')">About</li>
+    <li onclick="scrollToSection('programs')">Programs</li>
+    <li onclick="scrollToSection('contact')">Contact</li>
+    <li class="toggle" onclick="toggleMode()">🌙</li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div>
+    <h1>Save Animals, Save Life</h1>
+    <p>Together we can make a difference 🐶</p>
+    <button onclick="donate()">Donate Now</button>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <h2>Our Mission</h2>
+  <p>We rescue and protect animals, giving them a safe and loving environment.</p>
+</section>
+
+<!-- Programs -->
+<section id="programs">
+  <h2>Our Programs</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🐕 Rescue</h3>
+      <p>Helping injured animals</p>
+    </div>
+    <div class="card">
+      <h3>🏠 Adoption</h3>
+      <p>Finding loving homes</p>
+    </div>
+    <div class="card">
+      <h3>💉 Medical Care</h3>
+      <p>Providing treatments</p>
+    </div>
+  </div>
+</section>
+
+<!-- Donate -->
+<section class="donate">
+  <h2>Support Us</h2>
+  <button onclick="donate()">Donate ₹100</button>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form onsubmit="return submitForm()">
+    <input type="text" placeholder="Your Name" required><br>
+    <input type="email" placeholder="Email" required><br>
+    <textarea placeholder="Message"></textarea><br>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Animal Care Charity</p>
+</footer>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("dark");
+}
+
+function donate() {
+  alert("Thank you for supporting animals ❤️");
+}
+
+function submitForm() {
+  alert("Message sent successfully!");
+  return false;
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
